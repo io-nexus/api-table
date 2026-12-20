@@ -1,6 +1,8 @@
 # ApiTable
 
-在现代应用开发中，简化数据库操作、提高代码复用性和维护性是每个开发者追求的目标。**ApiTable** 作为一个基于 **java-db** 框架的通用数据表操作工具，旨在实现这一目标。本文将详细介绍如何封装 **ApiTableService** 以及如何在控制器中使用 **ApiTableService**，以实现高效、灵活的增删改查（CRUD）操作。
+**ApiTable** 基于 java-db 提供数据表操作。新项目可用 `CrudDef.Resource` 在服务端定义表和字段规则，通过 `CrudService` 执行读写，用 `CrudHook` 定制回调。需要 HTTP 接口时再注册 `CrudRoutes`。见[资源 CRUD 与字段元数据](https://api-table.io.nexus/16)。
+
+当前源码使用 `nexus.io:api-table:1.6.2` 和 `nexus.io:java-db:1.6.3`。早期同版本 JAR 可能没有 `nexus.io.table.crud`，请先从源码依次安装 java-db 和 api-table。下面保留原有的 `ApiTableService` 封装示例。
 
 ## 目录
 
@@ -31,13 +33,13 @@
   <dependency>
     <groupId>nexus.io</groupId>
     <artifactId>tio-boot</artifactId>
-    <version>${tio.boot.version}</version>
+    <version>2.1.9</version>
   </dependency>
 
   <dependency>
     <groupId>nexus.io</groupId>
     <artifactId>api-table</artifactId>
-    <version>1.5.7</version>
+    <version>1.6.2</version>
   </dependency>
 
   <dependency>
